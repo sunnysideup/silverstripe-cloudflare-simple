@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\CloudflareSimple;
 
+use InvalidArgumentException;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Environment;
@@ -14,7 +15,7 @@ class CloudflarePurgeCache implements Flushable
     /**
      * List of characters that cannot be part of the zone ID.
      */
-    private const INVALID_ZONE_ID_CHARS = ['.', '/', '\\', '?', '#', '%'];
+    private const array INVALID_ZONE_ID_CHARS = ['.', '/', '\\', '?', '#', '%'];
 
     /**
      * Host names whose cache to be purged.
@@ -35,7 +36,7 @@ class CloudflarePurgeCache implements Flushable
             return;
         }
         if (!self::isValidZoneId($zoneId)) {
-            throw new \InvalidArgumentException("Invalid zone ID: $zoneId");
+            throw new InvalidArgumentException("Invalid zone ID: $zoneId");
         }
 
         $result = self::purgeCache($zoneId, $apiToken, $purgeHosts);
@@ -50,14 +51,14 @@ class CloudflarePurgeCache implements Flushable
 
     private static function craftMessage(string $message, array $hosts): string
     {
-        $hostList = empty($hosts) ? ' everything' : (':' . PHP_EOL . '- ' . implode(PHP_EOL . '- ', $hosts));
+        $hostList = $hosts === [] ? ' everything' : (':' . PHP_EOL . '- ' . implode(PHP_EOL . '- ', $hosts));
         return "{$message} for{$hostList}" . PHP_EOL;
     }
 
     private static function purgeCache(string $zoneId, string $apiToken, array $hosts): bool
     {
         $url = "https://api.cloudflare.com/client/v4/zones/$zoneId/purge_cache";
-        $data = empty($hosts) ? ['purge_everything' => true] : ['hosts' => $hosts];
+        $data = $hosts === [] ? ['purge_everything' => true] : ['hosts' => $hosts];
         $options = [
             'http' => [
                 'header' => [
