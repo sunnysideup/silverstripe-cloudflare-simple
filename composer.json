@@ -13,21 +13,18 @@
     "silverstripe/framework": "^5.0",
     "silverstripe/admin": "^2.0"
   },
-  "require-dev": {
-  },
+  "require-dev": {},
   "autoload": {
     "psr-4": {
       "Sunnysideup\\CloudflareSimple\\": "src/"
     }
   },
   "extra": {
-    "expose": [
-    ]
+    "expose": []
   },
   "minimum-stability": "dev",
   "prefer-stable": true,
-  "bin": [
-  ],
+  "bin": [],
   "authors": [
     {
       "name": "Nicolaas Thiemen Francken",
