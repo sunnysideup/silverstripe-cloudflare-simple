@@ -35,8 +35,7 @@ class CloudflarePurgeCache implements Flushable
             return;
         }
         if (!self::isValidZoneId($zoneId)) {
-            user_error("Invalid zone ID: $zoneId", E_USER_ERROR);
-            return;
+            throw new \InvalidArgumentException("Invalid zone ID: $zoneId");
         }
 
         $result = self::purgeCache($zoneId, $apiToken, $purgeHosts);
