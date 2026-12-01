@@ -86,12 +86,6 @@ class CloudflarePurgeCache implements Flushable
 
     private static function isValidZoneId(string $zoneId): bool
     {
-        foreach (self::INVALID_ZONE_ID_CHARS as $ch) {
-            if (str_contains($zoneId, $ch)) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all(self::INVALID_ZONE_ID_CHARS, fn($ch) => !str_contains($zoneId, $ch));
     }
 }
